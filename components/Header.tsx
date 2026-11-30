@@ -8,8 +8,9 @@ const navItems = [
 
 const Header = () => {
   return (
-    <header>
+    <header >
       <Navigation navItems={navItems} />
+
     </header>
   );
 };

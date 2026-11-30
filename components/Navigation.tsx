@@ -1,5 +1,7 @@
 "use client";
 
+import { signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,6 +16,11 @@ interface IProps {
 
 const Navigation = ({ navItems }: IProps) => {
   const pathname = usePathname();
+
+  const session = useSession()
+
+  console.log(session);
+
 
   return (
     <div className="container">
@@ -30,6 +37,10 @@ const Navigation = ({ navItems }: IProps) => {
           </Link>
         );
       })}
+      {session?.data && <Link href='/profile'>Profile</Link>}
+
+      {session?.data ? <Link href='#' onClick={() => signOut({ redirectTo: '/blog' })}>Sign Out</Link> :
+        <Link href='/signin'>Sign In</Link>}
     </div>
   );
 };
