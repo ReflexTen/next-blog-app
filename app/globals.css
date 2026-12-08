@@ -1,93 +1,93 @@
-:root {
-  --color-bg: #ffffff;
-  --color-text: #222222;
-  --color-primary: #2563eb;
-  --color-active: #1d4ed8;
-  --color-border: #e5e7eb;
-  --header-height: 70px;
-  --footer-height: 70px;
-}
-
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-html,
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f8fafc;
-  color: var(--color-text);
+:root {
+  --color-bg: #2C2C32;
+  --color-active: #0f7dc6;
 }
 
 body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+header {
+  background-color: var(--color-bg);
+  padding: 2rem 0;
+  text-align: center;
+}
+header > a {
+  color: white;
+  text-decoration: none;
+  padding: 0 1rem;
+}
+header > a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 0;
 }
 
 .container {
-  max-width: 1100px;
-  width: 100%;
+  max-width: 900px;
+  padding-left: 2rem;
+  padding-right: 2rem;
   margin: 0 auto;
-  padding: 0 2rem;
 }
-
-/* ---------- Header ---------- */
-
-header {
-  height: var(--header-height);
-  border-bottom: 1px solid var(--color-border);
-  background: #fff;
-}
-
-header .container {
-  max-width: 600px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-header a {
-  color: var(--color-text);
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-header a:hover {
-  color: var(--color-primary);
-}
-
-header a.active {
-  color: red;
-}
-
-/* ---------- Main ---------- */
 
 main {
-  /* flex: 1; */
-  min-height: calc(100vh - var(--header-height) - var(--footer-height));
-  padding: 2rem 0;
+  min-height: calc(100vh - 85px - 22px);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
 }
 
-/* ---------- Footer ---------- */
-
-footer {
-  height: var(--footer-height);
-  border-top: 1px solid var(--color-border);
-  background: #fff;
+main a {
+  text-decoration: none;
+  color: var(--color-bg);
+}
+main a:hover {
+  text-decoration: underline;
 }
 
-footer .container {
-  height: 100%;
+.active {
+  color: var(--color-active);
+  cursor: default;
+}
+
+form {
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
-footer p {
-  color: #6b7280;
-  font-size: 0.9rem;
+form button, button {
+  background-color: var(--color-active);
+  cursor: pointer;
+  color: white;
+  border: none;
+}
+
+input[type="search"] {
+  padding: 0.5rem 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.login-form {
+  display: grid;
+  gap: 1rem;
 }
