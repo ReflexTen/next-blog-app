@@ -4,11 +4,6 @@ import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 
 
-class InvalidLoginError extends CredentialsSignin {
-  code = "Invalid identifier or password"
-}
- 
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
      Google,

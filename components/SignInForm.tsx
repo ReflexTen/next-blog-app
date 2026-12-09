@@ -20,9 +20,6 @@ const SignInForm = () => {
             redirect: false
         })
 
-        console.log(res);
-
-
         if (res && !res.error) {
             router.push('profile')
         }

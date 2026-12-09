@@ -7,9 +7,11 @@ const SignIn = () => {
             <h1>
                 SignIn
             </h1>
-            <GoogleButton />
-            <>or</>
-            <SignInForm />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <GoogleButton />
+                <>or</>
+                <SignInForm />
+            </div>
         </div>
     )
 }
