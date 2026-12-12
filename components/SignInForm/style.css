@@ -1,0 +1,5 @@
+.login-form { width: min(100%, 360px); display: grid; gap: 1rem; margin: 1rem auto 0; }
+.login-form input { min-width: 0; padding: .7rem .9rem; border: 1px solid #cfd8e6; border-radius: .55rem; outline: none; color: var(--color-text); background: #fff; font: inherit; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.login-form input:focus { border-color: var(--color-active); box-shadow: 0 0 0 3px rgba(57,119,232,.16); }
+.login-form button { width: 100%; padding: .7rem 1.05rem; border: 0; border-radius: .55rem; color: #fff; background: var(--color-active); cursor: pointer; font: inherit; font-weight: 600; }
+.login-form button:hover { background: var(--color-active-dark); }
