@@ -1,3 +1,5 @@
+import { getPostsById } from "@/services/getPosts";
+import PostDetails from "@/components/PostDetails";
 import { Metadata } from "next";
 
 interface IProps {
@@ -7,45 +9,38 @@ interface IProps {
 }
 
 interface IPosts {
-  userId: number;
-  id: number;
+  id: string;
   title: string;
   body: string;
 }
 
-const getPostData = async (id: string) => {
-  const res = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`);
-  const data = await res.json();
-
-  return data;
+const getPostData = async (id: string): Promise<IPosts | null> => {
+  const res = await getPostsById(id);
+  return res;
 };
 
 export const generateMetadata = async ({ params }: IProps): Promise<Metadata> => {
   const { id } = await params;
-
-  const postInfo: IPosts = await getPostData(id);
+  const postInfo = await getPostData(id);
 
   return {
-    title: `Post - ${postInfo.title}| Next App`,
+    title: `Post - ${postInfo?.title}| Next App`
   };
 };
 
 const Post = async ({ params }: IProps) => {
   const { id } = await params;
 
-  const postInfo: IPosts = await getPostData(id);
+  const postInfo = await getPostData(id);
 
   console.log(postInfo);
 
-  return (
-    <>
-      <div>
-        <h3>{postInfo.title}</h3>
 
-        <p>{postInfo.body}</p>
-      </div>
-    </>
-  );
+  if (!postInfo) {
+    return <>Ошибка получения данных</>
+  }
+
+  return <PostDetails postInfo={postInfo} />;
 };
 
 export default Post;

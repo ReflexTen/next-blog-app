@@ -1,0 +1,6 @@
+.posts-list { display: grid; gap: .75rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.posts-list li { padding: 1rem 1.25rem; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface); box-shadow: 0 3px 10px rgba(27,45,78,.04); transition: box-shadow 160ms ease, transform 160ms ease; }
+.posts-list li:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.posts-list a { color: var(--color-active); font-weight: 600; text-decoration: none; }
+.posts-list a:hover { color: var(--color-active-dark); text-decoration: underline; }
+.posts__loading { text-align: center; }

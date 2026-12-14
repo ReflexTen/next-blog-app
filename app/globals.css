@@ -1,3 +1,12 @@
+@import "../components/Footer/style.css";
+@import "../components/GoogleButton/style.css";
+@import "../components/Header/style.css";
+@import "../components/Navigation/style.css";
+@import "../components/PostForm/style.css";
+@import "../components/PostDetails/style.css";
+@import "../components/Posts/style.css";
+@import "../components/SignInForm/style.css";
+
 * {
   box-sizing: border-box;
 }
@@ -22,46 +31,9 @@ body {
   margin: 0;
   color: var(--color-text);
   background: #f6f8fc;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-header {
-  background: linear-gradient(120deg, #172033, #273b62);
-  box-shadow: 0 3px 16px rgba(16, 28, 49, 0.2);
-}
-
-header .container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  min-height: 72px;
-}
-
-header a {
-  padding: 0.55rem 0.85rem;
-  border-radius: 0.5rem;
-  color: #dce7ff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 160ms ease, background-color 160ms ease;
-}
-
-header a:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  text-decoration: none;
-}
-
-header a.active {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.2);
-  cursor: default;
 }
 
 h1,
@@ -99,86 +71,10 @@ main {
   padding-bottom: 3rem;
 }
 
-main a {
-  color: var(--color-active);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-main a:hover {
-  color: var(--color-active-dark);
-  text-decoration: underline;
-}
-
-main ul {
-  display: grid;
-  gap: 0.75rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-main li {
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background: var(--color-surface);
-  box-shadow: 0 3px 10px rgba(27, 45, 78, 0.04);
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-main li:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-form {
-  display: flex;
-  justify-content: center;
-  gap: 0.65rem;
-}
-
-input {
-  min-width: 0;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid #cfd8e6;
-  border-radius: 0.55rem;
-  outline: none;
-  color: var(--color-text);
-  background: #ffffff;
-  font: inherit;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-input[type="search"] {
-  width: min(100%, 380px);
-}
-
-input:focus {
-  border-color: var(--color-active);
-  box-shadow: 0 0 0 3px rgba(57, 119, 232, 0.16);
-}
-
-button {
-  padding: 0.7rem 1.05rem;
-  border: none;
-  border-radius: 0.55rem;
-  color: #ffffff;
-  background: var(--color-active);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-}
-
-button:hover {
-  background: var(--color-active-dark);
-  box-shadow: 0 6px 14px rgba(57, 119, 232, 0.25);
-  transform: translateY(-1px);
-}
-
+a:focus-visible,
 button:focus-visible,
-a:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
   outline: 3px solid rgba(89, 152, 255, 0.8);
   outline-offset: 3px;
 }
@@ -190,43 +86,7 @@ a:focus-visible {
   gap: 1rem;
 }
 
-.login-form {
-  width: min(100%, 360px);
-  display: grid;
-  gap: 1rem;
-  margin: 1rem auto 0;
-}
-
-.login-form button {
-  width: 100%;
-}
-
-footer {
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
-  background: #ffffff;
-  text-align: center;
-}
-
-footer p {
-  margin: 0;
-  padding: 1.25rem 0;
-  font-size: 0.9rem;
-}
-
 @media (max-width: 600px) {
-  header .container {
-    justify-content: flex-start;
-    min-height: 64px;
-    padding-top: 0.45rem;
-    padding-bottom: 0.45rem;
-  }
-
-  header a {
-    padding: 0.45rem 0.6rem;
-    font-size: 0.9rem;
-  }
-
   .container {
     padding-right: 1rem;
     padding-left: 1rem;
@@ -239,15 +99,5 @@ footer p {
 
   h1 {
     margin-bottom: 1.5rem;
-  }
-
-  form {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  input[type="search"],
-  form button {
-    width: 100%;
   }
 }
